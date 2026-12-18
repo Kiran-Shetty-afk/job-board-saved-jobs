@@ -23,7 +23,8 @@ npm test       # runs the tests in test/
 ## Saved jobs feature
 
 Each job has a Save button, and the Saved jobs section shows saved jobs with a
-Remove button. The API supports `POST /api/saved` with a `jobId`,
+Remove button. Saved jobs are marked in the list, and the page reports whether
+a save or removal succeeded. The API supports `POST /api/saved` with a `jobId`,
 `GET /api/saved`, and `DELETE /api/saved/:jobId`. It stores IDs in
 `saved-jobs.json`, so saved jobs remain after a page reload or server restart.
 Saving the same job again keeps a single entry. An unknown job ID returns a
@@ -49,9 +50,9 @@ this small app and avoids adding a database or dependencies.
 
 ### Next step
 
-I would add visible page feedback when saving fails, and disable or relabel a
-Save button after the job has been saved. That would make the result of each
-action clearer to the user.
+I would add browser level tests for the save and remove buttons, including the
+feedback shown to users. The current tests cover the API and persistence but do
+not automate a browser.
 
 Tool use: OpenAI Codex assisted with the saved-jobs API, page controls, tests,
 and this README. I reviewed the changes and ran the full test suite.
