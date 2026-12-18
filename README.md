@@ -22,19 +22,36 @@ npm test       # runs the tests in test/
 
 ## Saved jobs feature
 
-Jobs can be saved from the list, viewed in the Saved jobs section, and removed.
-The API stores job IDs in `saved-jobs.json`, so saved jobs remain after a server
-or page restart. Repeated saves keep one copy, and unknown IDs return a clear
-404 error. No packages are needed.
+Each job has a Save button, and the Saved jobs section shows saved jobs with a
+Remove button. The API supports `POST /api/saved` with a `jobId`,
+`GET /api/saved`, and `DELETE /api/saved/:jobId`. It stores IDs in
+`saved-jobs.json`, so saved jobs remain after a page reload or server restart.
+Saving the same job again keeps a single entry. An unknown job ID returns a
+clear 404 response, and an invalid request returns a 400 response.
 
-Run with Node 20 or newer using `npm start`, then open http://localhost:3000.
-Run the tests with `npm test`.
+### Run and test
 
-One decision: the JSON file stores job IDs rather than copies of job details.
-That keeps saved entries in sync with the current job listing.
+Use Node 20 or newer; no packages need installing. Start the app with
+`npm start` and open http://localhost:3000. Run `npm test` to execute the
+built-in Node test suite.
 
-Next, I would add clearer feedback in the page when saving fails or a job is
-already saved.
+The API tests check save and list behavior, duplicate saves, removal, data
+surviving a server restart, and clear errors for unknown jobs and invalid
+requests. They use temporary JSON files so they do not change the app's saved
+jobs.
+
+### Design decision
+
+The JSON file stores job IDs rather than copies of job details. The saved list
+can then use the current job records, which avoids showing stale titles or
+company information if a job is updated. A JSON file keeps storage simple for
+this small app and avoids adding a database or dependencies.
+
+### Next step
+
+I would add visible page feedback when saving fails, and disable or relabel a
+Save button after the job has been saved. That would make the result of each
+action clearer to the user.
 
 Tool use: OpenAI Codex assisted with the saved-jobs API, page controls, tests,
 and this README. I reviewed the changes and ran the full test suite.
