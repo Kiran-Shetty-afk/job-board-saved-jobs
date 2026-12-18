@@ -35,3 +35,6 @@ That keeps saved entries in sync with the current job listing.
 
 Next, I would add clearer feedback in the page when saving fails or a job is
 already saved.
+
+Tool use: OpenAI Codex assisted with the saved-jobs API, page controls, tests,
+and this README. I reviewed the changes and ran the full test suite.
